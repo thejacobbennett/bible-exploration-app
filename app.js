@@ -3044,6 +3044,8 @@ class Component extends DCLogic {
     };
     var blockOf = function (el, root) {
       var ctl = el.closest('button, [role="button"]');
+      // A link-style button inside a sentence belongs to that sentence.
+      if (ctl && root.contains(ctl) && getComputedStyle(ctl).display.indexOf('inline') === 0 && ctl.parentElement && ctl.parentElement.tagName === 'P') ctl = null;
       if (ctl && root.contains(ctl)) return ctl;
       while (el && el !== root) {
         var d = getComputedStyle(el).display;
@@ -3076,6 +3078,25 @@ class Component extends DCLogic {
         it.gap = false;
         it.text += txt; it.last = pe;
       }
+    });
+    // Read in the order things appear on screen: honour CSS `order` in flex and grid layouts
+    // (a column shown first can come later in the page source).
+    var orderKey = function (el) {
+      var key = [];
+      for (var x = el; x && x.parentElement && x !== document.body; x = x.parentElement) {
+        var o = parseInt(getComputedStyle(x).order, 10) || 0;
+        key.unshift([o, Array.prototype.indexOf.call(x.parentElement.children, x)]);
+      }
+      return key;
+    };
+    out.forEach(function (it) { it.key = orderKey(it.el); });
+    out.sort(function (A, B) {
+      var a = A.key, b = B.key;
+      for (var i = 0; i < Math.min(a.length, b.length); i++) {
+        if (a[i][0] !== b[i][0]) return a[i][0] - b[i][0];
+        if (a[i][1] !== b[i][1]) return a[i][1] - b[i][1];
+      }
+      return a.length - b.length;
     });
     var nWords = function (t) { return t.split(/\s+/).filter(Boolean).length; };
     // A grid of short buttons (book names, day numbers, filter chips) is a menu, not something a person reads aloud.
