@@ -3034,9 +3034,9 @@ class Component extends DCLogic {
     if (!roots) {
       roots = [document.getElementById('page-main')];
       var bc = document.getElementById('book-card');
-      if (bc) roots.push(bc);
+      if (bc && (st.tab === 'library' || st.tab === 'read')) roots.push(bc);
     }
-    var SKIP = 'svg, script, style, select, option, input, textarea, [aria-hidden="true"], [data-noread], .be-fbtn, .be-sbtn, .sr';
+    var SKIP = 'svg, script, style, select, option, input, textarea, sup, .be-rail, [aria-label="Advent days"], [aria-hidden="true"], [data-noread], .be-fbtn, .be-sbtn, .sr';
     var words = function (t) { return t.split(/\s+/).filter(Boolean).length; };
     var visible = function (el) {
       if (el.checkVisibility) return el.checkVisibility({ visibilityProperty: true });
@@ -3061,7 +3061,8 @@ class Component extends DCLogic {
         var txt = n.nodeValue.replace(/\s+/g, ' ');
         if (!txt.trim()) continue;
         var pe = n.parentElement;
-        if (!pe || pe.closest(SKIP) || !visible(pe)) continue;
+        if (!pe || !visible(pe)) continue;
+        if (pe.closest(SKIP)) { if (pe.closest('sup') && out.length) out[out.length - 1].gap = true; continue; }
         var b = blockOf(pe, root);
         var it = seen.get(b);
         if (!it) { it = { el: b, text: '', last: null }; seen.set(b, it); out.push(it); }
@@ -3071,19 +3072,53 @@ class Component extends DCLogic {
           if ((box(pe) || box(it.last)) && !/[.!?:,;]\s*$/.test(it.text)) it.text = it.text.replace(/\s*$/, '. ');
           else if (!/\s$/.test(it.text) && !/^\s/.test(txt)) it.text += ' ';
         }
+        if (it.gap && it.text && !/\s$/.test(it.text) && !/^\s/.test(txt)) it.text += ' ';
+        it.gap = false;
         it.text += txt; it.last = pe;
       }
     });
+    var nWords = function (t) { return t.split(/\s+/).filter(Boolean).length; };
+    // A grid of short buttons (book names, day numbers, filter chips) is a menu, not something a person reads aloud.
+    var humanSkip = function (el, t) {
+      if (/^(tap|click|hover|pick|select|choose)\b/i.test(t) || /\btap to\b/i.test(t) || /^verse text:/i.test(t)) return true;
+      if (/^(step|day|question) \d+ of \d+\.?$/i.test(t) || /^(arrange as|sort by|group by|filter by|show as|view as)\b[^.]{0,20}\.?$/i.test(t)) return true;
+      if (/^[^.!?]{1,40} · \d+\.?$/.test(t)) return true; // group headings with a count, such as "Law · 5"
+      if (!el.matches('button, [role="button"]') || nWords(t) > 3) return false;
+      for (var a = el.parentElement, k = 0; a && k < 5; a = a.parentElement, k++) {
+        var bs = Array.prototype.filter.call(a.querySelectorAll('button'), function (b) { return nWords(b.textContent.trim()) <= 3; });
+        if (bs.length < 6) continue;
+        var menuWords = bs.reduce(function (n, b) { return n + nWords(b.textContent.trim()); }, 0);
+        if (menuWords / Math.max(1, nWords(a.textContent.trim())) >= 0.6) return true;
+      }
+      return false;
+    };
     return out.map(function (it) {
-      var t = it.text.replace(/\s+/g, ' ').trim().replace(/\bvv\. ?(?=\d)/g, 'verses ').replace(/\bv\. ?(?=\d)/g, 'verse ');
+      var t = it.text.replace(/[→←↗]/g, ' ').replace(/\s+/g, ' ').trim().replace(/\s+([.,;:!?])/g, '$1').replace(/\.\.+/g, '.').replace(/\bvv\. ?(?=\d)/g, 'verses ').replace(/\bv\. ?(?=\d)/g, 'verse ');
+      // Drop counters inside a heading ("December 3 · Day 3 of 25" → "December 3"; "Step 2 of 9 · Era 1" → "Era 1").
+      t = t.replace(/(^|\s·\s)(step|day) \d+ of \d+(\s·\s|$)/i, function (m, a, k, b) { return a && b ? ' · ' : ''; }).replace(/^\s*·\s*|\s*·\s*$/g, '').trim();
+      // "Read it yourself · Genesis 3:8–15" → "Genesis 3, verses 8 to 15", the way a person says a reference.
+      t = t.replace(/^read it yourself\s*·\s*/i, '');
+      t = t.replace(/\b(\d+):(\d+)\s*[–-]\s*(\d+):(\d+)\b/g, '$1, verse $2, to chapter $3, verse $4').replace(/\b(\d+):(\d+)\s*[–-]\s*(\d+)\b/g, '$1, verses $2 to $3').replace(/\b(\d+):(\d+)\b/g, '$1, verse $2');
+      t = t.split(/(?<=[.!?])\s+/).filter(function (x) { return !/^(see (this|them|it|all)|browse|start reading|explore every|read all of|view (all|the)|go to)\b/i.test(x); }).join(' ');
+      if (!t || humanSkip(it.el, t)) return null;
       var ctl = it.el.matches('button, [role="button"]');
       // Skip controls (toggles, filters, arrows, actions); keep buttons that carry content, such as names and summaries.
       if (ctl && (it.el.hasAttribute('aria-pressed') || it.el.getAttribute('role') === 'tab' ||
           /^[←→↑↓‹›«»▾▴+−-]|[←→↑↓‹›«»▾▴]$/.test(t) ||
-          /^(export|download|show|hide|expand|collapse|reset|clear|close|play|pause|stop|listen|read more|see all|zoom|back|next|previous|start)\b/i.test(t))) return null;
+          /^(export|download|show|hide|expand|collapse|reset|clear|close|play|pause|stop|listen|read more|see all|zoom|back|next|previous|start)\b/i.test(t) ||
+          (nWords(t) <= 5 && /^(read|open|take|continue|resume|preview|follow along|more|see|go|try|share|email|text|copy|print|view|switch|clear|search|all paths)\b/i.test(t)))) return null;
       if (!t || !/[A-Za-z0-9]/.test(t)) return null;
       return { el: it.el, text: /[.!?:”"’)]$/.test(t) ? t : t + '.' };
-    }).filter(Boolean);
+    }).filter(Boolean).reduce(function (arr, x, i, all) {
+      // A path's "Try this" sits beside the text on screen; a person reads it after "Why it matters", not before.
+      arr.push(x);
+      if (i === all.length - 1) {
+        var tryAt = arr.findIndex(function (y) { return /^try this\.?$/i.test(y.text); });
+        var whyAt = arr.findIndex(function (y) { return /^why it (matters|helps)\.?$/i.test(y.text); });
+        if (tryAt >= 0 && whyAt > tryAt && arr[tryAt + 1]) { var mv = arr.splice(tryAt, 2); whyAt -= 2; arr.splice.apply(arr, [whyAt + 2, 0].concat(mv)); }
+      }
+      return arr;
+    }, []);
   }
 
   // Read one area aloud (the speaker button on each section). The chapter text uses the verse reader.
@@ -6312,7 +6347,7 @@ ${(V.isPathStep) ? html`
 <section style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <button type="button" onClick=${V.ps.hub} style="align-self: flex-start; cursor: pointer; border: none; background: transparent; padding: 4px 0; min-height: 36px; color: #7A3B1E; font-size: 14px; font-weight: 700">← All paths</button>
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><div style="display: flex; align-items: center; gap: 10px; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 700">${(V.ps.isAdvent) ? html`<svg aria-hidden="true" width="30" height="34" viewBox="0 0 64 72" style="flex: none; display: block"><path d="M32 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L32 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#E3C26B"></path><path d="M32 18L18 36h7L13 51h8L8 64h48L43 51h8L39 36h7z" fill="#3F7A4E" stroke="#2A5637" stroke-width="1.5" stroke-linejoin="round"></path><path d="M22 44c6 3 14 3 21-1M17 57c9 4 21 4 31-1" fill="none" stroke="#E3C26B" stroke-width="1.6" stroke-linecap="round"></path><circle cx="28" cy="31" r="2.2" fill="#C8453B"></circle><circle cx="38" cy="40" r="2.2" fill="#E3C26B"></circle><circle cx="24" cy="49" r="2.2" fill="#E3C26B"></circle><circle cx="41" cy="52" r="2.2" fill="#C8453B"></circle><circle cx="30" cy="60" r="2.2" fill="#C8453B"></circle><circle cx="46" cy="61" r="2.2" fill="#E3C26B"></circle><rect x="28" y="64" width="8" height="7" rx="1.5" fill="#7A4A2A"></rect></svg>` : null}${V.ps.pathTitle}</div><div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 13px; color: #6B5F52">${V.ps.counter}</span><button type="button" onClick=${V.ps.restart} style="cursor: pointer; border: none; background: transparent; color: #7A3B1E; font-size: 13px; font-weight: 700; text-decoration: underline; padding: 0; min-height: 32px">Start over</button></div></div>
+<div data-noread style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><div style="display: flex; align-items: center; gap: 10px; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 700">${(V.ps.isAdvent) ? html`<svg aria-hidden="true" width="30" height="34" viewBox="0 0 64 72" style="flex: none; display: block"><path d="M32 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L32 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#E3C26B"></path><path d="M32 18L18 36h7L13 51h8L8 64h48L43 51h8L39 36h7z" fill="#3F7A4E" stroke="#2A5637" stroke-width="1.5" stroke-linejoin="round"></path><path d="M22 44c6 3 14 3 21-1M17 57c9 4 21 4 31-1" fill="none" stroke="#E3C26B" stroke-width="1.6" stroke-linecap="round"></path><circle cx="28" cy="31" r="2.2" fill="#C8453B"></circle><circle cx="38" cy="40" r="2.2" fill="#E3C26B"></circle><circle cx="24" cy="49" r="2.2" fill="#E3C26B"></circle><circle cx="41" cy="52" r="2.2" fill="#C8453B"></circle><circle cx="30" cy="60" r="2.2" fill="#C8453B"></circle><circle cx="46" cy="61" r="2.2" fill="#E3C26B"></circle><rect x="28" y="64" width="8" height="7" rx="1.5" fill="#7A4A2A"></rect></svg>` : null}${V.ps.pathTitle}</div><div style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 13px; color: #6B5F52">${V.ps.counter}</span><button type="button" onClick=${V.ps.restart} style="cursor: pointer; border: none; background: transparent; color: #7A3B1E; font-size: 13px; font-weight: 700; text-decoration: underline; padding: 0; min-height: 32px">Start over</button></div></div>
 <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${V.ps.pct} aria-label="Progress" style="height: 6px; border-radius: 3px; background: #EAE1D0; overflow: hidden"><div style="height: 100%; width: ${V.ps.pct}%; background: #7A3B1E"></div></div>
 </div>
 ${(V.ps.isStep) ? html`
