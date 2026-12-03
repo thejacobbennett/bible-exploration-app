@@ -174,6 +174,30 @@ footer{padding:28px 0 46px;font-size:14px;color:var(--soft)}
 @media (max-width:420px){.tl{grid-template-columns:1fr 1fr;gap:10px}.ms .badge{width:62px;height:62px}.ms h3{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<!--ADV:css--><style>
+#advent{background:#16213B;color:#F5EFE2;padding:40px 0;position:relative;overflow:hidden}
+#advent .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:28px;align-items:center}
+@media (max-width:760px){#advent .wrap{grid-template-columns:1fr}#advent .treebox{order:-1;max-width:280px;margin:0 auto}}
+#advent .kick{color:var(--mustard)}
+#advent .sh{color:#fff}
+#advent .sub{color:#C9CFDC}
+.qdays{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:16px 0 12px}
+.qd{position:relative;border:2px solid #34426A;background:#1E2A4A;color:#F5EFE2;border-radius:12px;min-height:64px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--f)}
+.qd b{font-size:20px}.qd small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9AA6C2}
+.qd.today{border-color:var(--mustard);box-shadow:0 0 0 3px #E3A82B55}
+.qd.done{background:var(--wc);border-color:var(--wc)}
+.qd.done small{color:#fff}
+.qd.locked{opacity:.45}
+.qd .lk{position:absolute;top:3px;right:5px;font-size:11px}
+.qline{font-weight:600;color:var(--mustard);margin:0}
+.treebox svg{width:100%;height:auto;display:block}
+.orn{transition:fill .3s}
+#advOv .wk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--c);color:#fff;margin-bottom:8px}
+#advOv .lock{text-align:center;padding:40px 10px}
+#advOv .lock .big{font-size:72px}
+.peek{border:none;background:transparent;color:var(--soft);text-decoration:underline;font-size:15px;cursor:pointer;min-height:40px}
+</style>
+<!--/ADV:css-->
 </head>
 <body>
 <header>
@@ -219,6 +243,25 @@ footer{padding:28px 0 46px;font-size:14px;color:var(--soft)}
     </div>
   </div>
 
+<!--ADV:section--><section id="advent" hidden>
+  <div class="wrap">
+    <div>
+      <div class="kick">Advent Quest · December 1–25</div>
+      <h2 class="sh">25 days to Christmas</h2>
+      <p class="sub">One quest a day: read a short passage in your Bible, crack the clue and hang an ornament on your tree. By Christmas Day the star lights up!</p>
+      <div class="qdays" id="qdays"></div>
+      <p class="qline" id="qline" aria-live="polite"></p>
+    </div>
+    <div class="treebox"><svg viewBox="0 0 300 360" role="img" aria-label="Christmas tree with an ornament for each day you complete">
+  <path id="advStar" d="M150 8l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#4B5677"/>
+  <path d="M150 52 L88 130 h28 L60 210 h32 L34 300 h232 L208 210 h32 L184 130 h28z" fill="#2F7D4F" stroke="#245F3D" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 166c30 12 70 12 100-4M76 252c45 16 105 16 150-4" stroke="#E3A82B" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <rect x="134" y="300" width="32" height="34" rx="4" fill="#8A5A36"/>
+  <g id="advOrns"></g>
+</svg></div>
+  </div>
+</section>
+<!--/ADV:section-->
   <section id="missions">
     <div class="wrap">
       <div class="kick">The Big Story in 10 missions</div>
@@ -297,6 +340,15 @@ footer{padding:28px 0 46px;font-size:14px;color:var(--soft)}
 </main>
 <footer><div class="wrap">Explore Your Bible · Bible Explorers. Scripture quotations are from the Berean Standard Bible (public domain).</div></footer>
 
+<!--ADV:ov--><div class="ov" id="advOv" role="dialog" aria-modal="true" aria-labelledby="advTitle">
+  <div class="ovt">
+    <button class="ib" id="advClose" type="button" aria-label="Back to the Advent Quest">✕</button>
+    <div class="t" id="advBar"></div>
+    <button class="ib" id="advSpeak" type="button" aria-label="Read this day aloud">🔊 <span>Listen</span></button>
+  </div>
+  <div class="mb" id="advBody"></div>
+</div>
+<!--/ADV:ov-->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="ovt">
     <button class="ib" id="ovClose" type="button" aria-label="Back to all missions">✕</button>
@@ -565,6 +617,93 @@ sp.onclick = function () {
 renderTL(); renderLib(); nextBook();
 var mh = location.hash.match(/^#mission-(\d+)$/); if (mh && M[+mh[1] - 1]) openM(+mh[1] - 1);
 </script>
+<!--ADV:js--><script>
+(function(){
+  var DAYS = [{"t": "The First Promise", "read": "Genesis 3:14–15", "s": ["Right after the first sin, God speaks to the serpent. Inside the curse is a promise: someone born of a woman will crush the serpent’s head.", "Christians see this as the very first hint of Jesus, thousands of years before Bethlehem."], "q": ["What does God promise in Genesis 3:15?", ["A new garden", "Someone who will crush the serpent", "A flood"], 1, "God promised a Rescuer who would defeat evil."], "ch": "Make a paper chain with 25 links. Tear one off every day until Christmas."}, {"t": "Count the Stars", "read": "Genesis 15:5–6", "s": ["God takes Abram outside and tells him to count the stars. That is how big his family will be!", "Jesus would be born into Abraham’s family."], "q": ["What did God tell Abram to count?", ["Sheep", "Grains of sand", "Stars"], 2, "His family would be as many as the stars."], "ch": "Go stargazing tonight. How many stars can you count before you give up?"}, {"t": "A King Forever", "read": "2 Samuel 7:12–16", "s": ["God promises King David that his family will rule forever.", "That’s why the Gospels keep calling Jesus “Son of David.”"], "q": ["Who did God promise a forever kingdom to?", ["King Saul", "King David", "Pharaoh"], 1, "The promise to David points to Jesus."], "ch": "Find “Son of David” in Matthew 1:1. Who is it talking about?"}, {"t": "The Stump and the Shoot", "read": "Isaiah 11:1–5", "s": ["Isaiah pictures David’s family tree chopped down to a stump. Then a new shoot grows!", "This King will be wise and fair, and he will stand up for the poor."], "q": ["What grows out of the stump?", ["A new shoot", "A thorn bush", "Nothing"], 0, "New life grows where things looked finished."], "ch": "Start a “Jesse tree”: draw a stump and add a picture for each day’s story."}, {"t": "Immanuel", "read": "Isaiah 7:14 and Matthew 1:22–23", "s": ["Isaiah gives a sign: a virgin will have a son called Immanuel.", "Matthew tells us what that name means: “God with us.”"], "q": ["What does “Immanuel” mean?", ["King of kings", "God with us", "Prince of peace"], 1, "Christmas means God came to be with us."], "ch": "Write “Immanuel” in your best bubble letters and put it on the fridge."}, {"t": "A Child Is Born", "read": "Isaiah 9:2, 6–7", "s": ["People walking in darkness see a great light! A child is born who will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."], "q": ["Which is NOT one of the names in Isaiah 9:6?", ["Prince of Peace", "Mighty God", "Great Shepherd"], 2, "The four names are Wonderful Counselor, Mighty God, Everlasting Father and Prince of Peace."], "ch": "Learn the four names in Isaiah 9:6 by heart. Can you say them without looking?"}, {"t": "Prepare the Way", "read": "Isaiah 40:1–5", "s": ["God says, “Comfort my people!” A voice calls out to build a road in the desert for the Lord.", "All four Gospels use this to describe John the Baptist."], "q": ["Where does the voice say to prepare a road?", ["In the wilderness", "In Rome", "By the sea"], 0, "God’s road runs right through the desert."], "ch": "Do one thing to “prepare the way” for Christmas: tidy, make a card, or help with decorations."}, {"t": "Little Bethlehem", "read": "Micah 5:2–5", "s": ["Micah says the great ruler will come from Bethlehem, a tiny town. Seven hundred years later, that’s exactly where Jesus was born!"], "q": ["Which town did Micah name?", ["Jerusalem", "Nazareth", "Bethlehem"], 2, "Small Bethlehem, the town of David."], "ch": "Find Bethlehem on a map. How far is it from Jerusalem?"}, {"t": "The Long Wait", "read": "Malachi 3:1 and 4:5–6", "s": ["Malachi promises a messenger to prepare the way. It’s the last book of the Old Testament.", "Then… about 400 years of silence. God’s people kept waiting."], "q": ["About how long did God’s people wait after Malachi?", ["4 days", "40 years", "400 years"], 2, "That’s longer than the United States has existed!"], "ch": "What’s the longest you’ve ever waited for something? Tell someone about it."}, {"t": "Surprise in the Temple", "read": "Luke 1:8–17", "s": ["An old priest named Zechariah is burning incense in the Temple when the angel Gabriel appears!", "He and Elizabeth will have a son named John, who will get people ready for the Lord."], "q": ["What was Zechariah doing when the angel came?", ["Fishing", "Burning incense in the Temple", "Sleeping"], 1, "God showed up during an ordinary day at work."], "ch": "Think of an ordinary place where you could notice God today."}, {"t": "Lost for Words", "read": "Luke 1:18–25", "s": ["Zechariah asks, “How can I be sure?” Because he didn’t believe, he can’t speak until the promise comes true."], "q": ["Why couldn’t Zechariah talk?", ["He had a cold", "He didn’t believe the angel", "He was too old"], 1, "But God kept the promise anyway."], "ch": "Try going 10 minutes without talking. How did you communicate?"}, {"t": "Wild Man in the Desert", "read": "Matthew 3:1–6", "s": ["John grows up and lives in the wilderness, wearing camel hair and eating locusts and wild honey.", "He tells everyone to turn back to God because the kingdom is near."], "q": ["What did John eat?", ["Bread and fish", "Locusts and wild honey", "Figs and dates"], 1, "Yes, locusts are bugs!"], "ch": "Write a headline for John’s message as if it were the news."}, {"t": "Gabriel Visits Mary", "read": "Luke 1:26–33", "s": ["Gabriel visits Mary in Nazareth: “Do not be afraid!” She will have a son named Jesus, who will reign on David’s throne forever."], "q": ["What name did the angel give the baby?", ["John", "David", "Jesus"], 2, "Jesus means “the Lord saves.”"], "ch": "Look up what your own name means."}, {"t": "Mary’s Big Yes", "read": "Luke 1:34–38", "s": ["Mary asks how this can happen. Gabriel says nothing is impossible with God.", "Mary answers, “I am the Lord’s servant.”"], "q": ["What did Mary say?", ["“No thanks”", "“Let me think about it”", "“I am the Lord’s servant”"], 2, "Mary trusted God before she knew how it would work out."], "ch": "Say yes to something helpful today without being asked twice."}, {"t": "A Leap for Joy", "read": "Luke 1:39–45", "s": ["Mary visits her relative Elizabeth. When Elizabeth hears her greeting, the baby inside her leaps for joy!"], "q": ["Who leaped for joy?", ["Baby John", "A sheep", "Zechariah"], 0, "John was excited about Jesus even before he was born."], "ch": "Visit or call a relative this week, just to say hi."}, {"t": "Mary’s Song", "read": "Luke 1:46–55", "s": ["Mary sings: “My soul magnifies the Lord!” God lifts up the humble and fills the hungry with good things."], "q": ["Who does God lift up in Mary’s song?", ["The proud", "The humble", "The rich"], 1, "God turns the world upside down."], "ch": "Write your own short song or poem thanking God."}, {"t": "His Name Is John", "read": "Luke 1:59–64", "s": ["Everyone expects the baby to be named Zechariah. Zechariah writes, “His name is John,” and suddenly he can talk again!"], "q": ["What happened right after Zechariah wrote the name?", ["He fell asleep", "He could speak again", "The baby cried"], 1, "His first words were praise to God."], "ch": "Write down three things to praise God for."}, {"t": "Joseph’s Dream", "read": "Matthew 1:18–25", "s": ["Joseph plans to quietly end his engagement to Mary. An angel tells him in a dream to take Mary as his wife and name the baby Jesus."], "q": ["How did the angel talk to Joseph?", ["In a dream", "In a letter", "In the Temple"], 0, "Joseph woke up and obeyed."], "ch": "Do one thing today that you know is right, even if nobody notices."}, {"t": "A Surprising Family Tree", "read": "Matthew 1:1–6", "s": ["Jesus’ family tree includes kings, but also outsiders like Rahab and Ruth.", "God was weaving all kinds of people into his story."], "q": ["Which of these women is in Jesus’ family tree?", ["Ruth", "Esther", "Miriam"], 0, "Ruth was from Moab, an outsider who became family."], "ch": "Draw your family tree as far back as you can."}, {"t": "The Word Became Flesh", "read": "John 1:1–5, 14", "s": ["John starts before creation: “In the beginning was the Word.” Then: the Word became a human being and lived among us."], "q": ["What does “the Word became flesh” mean?", ["God wrote a book", "God became a real human being", "Words are important"], 1, "Christians call this the incarnation."], "ch": "Read John 1:1–5 aloud by candlelight or a flashlight."}, {"t": "God So Loved", "read": "John 3:16–17", "s": ["Maybe the most famous verse in the Bible: God loved the world so much that he gave his one and only Son."], "q": ["Why did God give his Son?", ["Because he loved the world", "Because people asked", "Because it was Christmas"], 0, "Christmas is God’s love you can see."], "ch": "Memorize John 3:16. Say it to someone tomorrow."}, {"t": "Humble King", "read": "Philippians 2:5–8", "s": ["Jesus was God, but he didn’t hold on to being great. He became a servant, born as a human."], "q": ["What did Jesus become?", ["A soldier", "A servant", "A rich king"], 1, "The King of everything came humbly."], "ch": "Serve someone in your family today: set the table, make a bed, share a toy."}, {"t": "Road to Bethlehem", "read": "Luke 2:1–5", "s": ["Emperor Augustus orders a census. Joseph and Mary travel from Nazareth to Bethlehem, about 90 miles!"], "q": ["Why did Mary and Joseph go to Bethlehem?", ["For a holiday", "For a census", "To find a doctor"], 1, "The emperor’s order put Jesus right where Micah said."], "ch": "Pack a pretend travel bag. What would you bring on a 90-mile walk?"}, {"t": "No Room", "read": "Luke 2:6–7", "s": ["It’s time! Mary gives birth to Jesus, wraps him in cloths and lays him in a manger, because there is no room for them.", "Tonight is Christmas Eve."], "q": ["Where was baby Jesus laid?", ["A palace bed", "A manger", "A boat"], 1, "A manger is a feeding trough for animals."], "ch": "Read Luke 2:1–7 aloud with your family tonight."}, {"t": "Christmas Day!", "read": "Luke 2:8–20", "s": ["Shepherds are out at night when an angel appears: “I bring you good news of great joy!” A Savior is born. Angels fill the sky, and the shepherds run to Bethlehem."], "q": ["Who heard the news first?", ["Kings", "Shepherds", "Priests"], 1, "Ordinary workers on the night shift!"], "ch": "Merry Christmas! Read Luke 2:8–20 aloud, then tell someone the good news."}];
+  var WEEKS = [[1, 6, "Hope", "#6A3E8A"], [7, 12, "Peace", "#6A3E8A"], [13, 18, "Joy", "#B8577E"], [19, 24, "Love", "#6A3E8A"], [25, 25, "Christmas", "#2F7D4F"]];
+  var ORN = ['#C9573A','#E3A82B','#2E78B7','#A8355C','#F5EFE2','#6A3E8A','#14707A'];
+  var KEY = 'bibleExplorer.explorers.advent';
+
+  function advNow(){ var d = new Date(); return { m: d.getMonth() + 1, d: d.getDate() }; }
+  function advSeason(){ var n = advNow(); return (n.m === 11 && n.d >= 15) || n.m === 12 || (n.m === 1 && n.d <= 6); }
+  // Which doors are open: 0 before December, today's date during Dec 1-25, all 25 after Christmas
+  function advToday(){ var n = advNow(); return n.m === 12 ? Math.min(n.d, 25) : (n.m === 1 ? 25 : 0); }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function got(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function save(n){ var o = got(); o[n] = true; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function week(n){ for (var i = 0; i < WEEKS.length; i++) if (n >= WEEKS[i][0] && n <= WEEKS[i][1]) return WEEKS[i]; return WEEKS[0]; }
+  var sec = document.getElementById('advent'), ov = document.getElementById('advOv'), cur = 0, back = null, peek = false;
+  if (!advSeason()) return;
+  sec.hidden = false;
+  var nav = document.querySelector('header nav'); if (nav) { var a = document.createElement('a'); a.href = '#advent'; a.textContent = '🎄 Advent'; nav.insertBefore(a, nav.firstChild); }
+  // 24 ornament spots in rows on the tree, plus the star for Christmas Day
+  var SPOTS = [], ROWS = [[100, 2, 22], [146, 3, 30], [184, 4, 52], [226, 4, 50], [258, 5, 72], [288, 6, 92]];
+  ROWS.forEach(function (r) { for (var k = 0; k < r[1]; k++) SPOTS.push([150 - r[2] + (2 * r[2]) * (r[1] === 1 ? .5 : k / (r[1] - 1)), r[0] + (k % 2 ? 6 : 0)]); });
+  function render(){
+    var t = advToday(), o = got(), done = 0;
+    document.getElementById('qdays').innerHTML = DAYS.map(function (x, i) {
+      var n = i + 1, w = week(n), isDone = !!o[n]; if (isDone) done++;
+      return '<button type="button" class="qd' + (isDone ? ' done' : '') + (n === t && !isDone ? ' today' : '') + (n > t ? ' locked' : '') + '" style="--wc:' + w[3] + '" data-n="' + n + '" aria-label="December ' + n + ': ' + (n > t ? 'locked' : esc(x.t)) + (isDone ? ', ornament earned' : '') + '">' +
+        (n > t ? '<span class="lk" aria-hidden="true">🔒</span>' : '') + '<small>Dec</small><b>' + (n === 25 ? '★' : n) + '</b></button>';
+    }).join('');
+    var g = document.getElementById('advOrns');
+    g.innerHTML = SPOTS.slice(0, 24).map(function (p, i) { var on = o[i + 1]; return '<circle class="orn" cx="' + p[0].toFixed(1) + '" cy="' + p[1] + '" r="9" fill="' + (on ? ORN[i % ORN.length] : '#245F3D') + '" stroke="' + (on ? '#16213B' : '#3D8F5C') + '" stroke-width="2"/>'; }).join('');
+    document.getElementById('advStar').setAttribute('fill', o[25] ? '#E3A82B' : '#4B5677');
+    document.getElementById('qline').textContent = t === 0 ? 'Day 1 unlocks on December 1. Get your Bible ready!' : (o[25] ? 'Merry Christmas! Your star is lit. ⭐' : done + ' of 25 ornaments on your tree. ' + (t <= 25 && !o[t] ? 'Today’s quest: December ' + t + '.' : 'You’re up to date!'));
+  }
+  function openDay(n){
+    stop(); cur = n; var x = DAYS[n - 1], t = advToday(), w = week(n), o = got();
+    ov.style.setProperty('--c', w[3]);
+    document.getElementById('advBar').textContent = 'December ' + n;
+    var locked = n > t && !peek;
+    document.getElementById('advSpeak').style.display = locked || !('speechSynthesis' in window) ? 'none' : '';
+    document.getElementById('advBody').innerHTML = locked
+      ? '<div class="lock"><div class="big" aria-hidden="true">🔒</div><h2 id="advTitle">Unlocks on December ' + n + '</h2><p>' + (t ? 'Today’s quest is December ' + t + '.' : 'The first quest unlocks on December 1.') + '</p>' +
+        (t ? '<button type="button" class="btn y" id="advToday">Go to today’s quest →</button>' : '') + '<div><button type="button" class="peek" id="advPeek">Grown-ups: preview this day</button></div></div>'
+      : '<div class="mhead"><div><span class="wk">' + (n === 25 ? 'Christmas Day' : 'Week ' + (WEEKS.indexOf(w) + 1) + ' · ' + w[2]) + '</span><h2 id="advTitle">' + esc(x.t) + '</h2></div></div>' +
+        '<div class="bx v"><h3>🔎 Look it up</h3><p>Find it in your own Bible and read it: <b>' + esc(x.read) + '</b></p></div>' +
+        '<div class="story">' + x.s.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+        '<div class="bx quiz"><h3>❓ Clue</h3><p style="font-weight:600;margin-bottom:10px">' + esc(x.q[0]) + '</p><div class="opts" id="advOpts">' + x.q[1].map(function (op, k) { return '<button type="button" data-k="' + k + '">' + esc(op) + '</button>'; }).join('') + '</div><div class="fb" id="advFb" aria-live="polite"></div></div>' +
+        '<div class="bx"><h3>🧭 Today’s challenge</h3><p>' + esc(x.ch) + '</p></div>' +
+        '<div class="done-wrap"><button type="button" class="btn d" id="advEarn">' + (o[n] ? '✓ Ornament on your tree' : (n === 25 ? 'Light the star! ⭐' : 'Quest complete: hang my ornament')) + '</button><div class="earned" id="advEarned">' + (n === 25 ? 'Merry Christmas! ⭐' : 'Ornament added! 🎄') + '</div></div>' +
+        '<div class="nav2">' + (n > 1 ? '<button type="button" class="btn l" id="advPrev">← December ' + (n - 1) + '</button>' : '<span></span>') +
+        (n < 25 && n < t ? '<button type="button" class="btn y" id="advNext">December ' + (n + 1) + ' →</button>' : '<button type="button" class="btn y" id="advDone">Back to my tree</button>') + '</div>';
+    if (!ov.classList.contains('open')) { back = document.activeElement; ov.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    ov.scrollTop = 0; document.getElementById('advClose').focus();
+    try { history.replaceState(null, '', '#advent-' + n); } catch (e) {}
+    var b;
+    if ((b = document.getElementById('advOpts'))) b.onclick = function (e) {
+      var k = e.target.closest('[data-k]'); if (!k) return; var fb = document.getElementById('advFb');
+      if (+k.dataset.k === x.q[2]) { k.classList.add('ok'); fb.textContent = '✓ ' + x.q[3]; fb.style.color = 'var(--forest)'; }
+      else { k.classList.add('no'); fb.textContent = 'Not quite. Check the passage and try again!'; fb.style.color = 'var(--rust)'; }
+    };
+    if ((b = document.getElementById('advEarn'))) b.onclick = function () { if (n > t) return; save(n); this.textContent = n === 25 ? '✓ Star lit!' : '✓ Ornament on your tree'; var e = document.getElementById('advEarned'); e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); render(); };
+    if ((b = document.getElementById('advPeek'))) b.onclick = function () { peek = true; openDay(n); peek = false; };
+    if ((b = document.getElementById('advToday'))) b.onclick = function () { openDay(t); };
+    if ((b = document.getElementById('advPrev'))) b.onclick = function () { openDay(n - 1); };
+    if ((b = document.getElementById('advNext'))) b.onclick = function () { openDay(n + 1); };
+    if ((b = document.getElementById('advDone'))) b.onclick = closeDay;
+    if (n > t && (b = document.getElementById('advEarn'))) { b.disabled = true; b.textContent = 'Unlocks on December ' + n; }
+  }
+  function closeDay(){ stop(); ov.classList.remove('open'); document.body.style.overflow = ''; try { history.replaceState(null, '', '#advent'); } catch (e) {} if (back) back.focus(); }
+  document.getElementById('advClose').onclick = closeDay;
+  document.getElementById('qdays').addEventListener('click', function (e) { var d = e.target.closest('.qd'); if (d) openDay(+d.dataset.n); });
+  document.addEventListener('keydown', function (e) { if (ov.classList.contains('open') && e.key === 'Escape') closeDay(); });
+  var sp = document.getElementById('advSpeak'), talking = false;
+  function stop(){ if (window.speechSynthesis) speechSynthesis.cancel(); talking = false; sp.querySelector('span').textContent = 'Listen'; }
+  sp.onclick = function () {
+    if (talking) { stop(); return; }
+    var x = DAYS[cur - 1], text = 'December ' + cur + '. ' + x.t + '. Look it up: ' + x.read.replace(/(\d+):(\d+)\s*[–-]\s*(\d+)/g, '$1, verses $2 to $3').replace(/(\d+):(\d+)/g, '$1, verse $2') + '. ' + x.s.join(' ') + ' Clue: ' + x.q[0] + ' Today’s challenge: ' + x.ch;
+    var u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, '')); u.rate = 0.95;
+    u.onend = function () { talking = false; sp.querySelector('span').textContent = 'Listen'; };
+    speechSynthesis.cancel(); speechSynthesis.speak(u); talking = true; sp.querySelector('span').textContent = 'Stop';
+  };
+  render();
+  var m = location.hash.match(/^#advent-(\d+)$/); if (m && +m[1] >= 1 && +m[1] <= 25) openDay(+m[1]);
+})();
+</script>
+<!--/ADV:js-->
 <script>window.goatcounter = { path: '/child/explorers' };</script>
 <script data-goatcounter="https://exploreyourbible.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

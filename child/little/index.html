@@ -168,6 +168,34 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<!--ADV:css--><style>
+#advent{background:linear-gradient(180deg,#1E5B3C,#174A31);color:#fff;padding:36px 0 40px;position:relative;overflow:hidden}
+#advent .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffffff55 1.5px,transparent 2px),radial-gradient(circle,#ffffff33 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px}
+#advent .wrap{position:relative}
+#advent .advhead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+#advent .advtree{width:72px;height:86px;flex:none}
+#advent .kicker{color:#FFC83D}
+#advent h2{color:#fff;font-size:clamp(30px,5vw,44px);margin:2px 0 4px}
+#advent .sub{color:#DFF3E5;max-width:640px;margin:0 0 18px}
+.doors{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-width:760px}
+.door{position:relative;aspect-ratio:1;border-radius:18px;border:3px solid rgba(255,255,255,.35);background:var(--dc);color:#fff;font-family:var(--fd);font-size:28px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.door:hover{transform:translateY(-2px)}
+.door .bow{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:18px}
+.door.locked{opacity:.55;filter:saturate(.6)}
+.door.today{border-color:#FFC83D;box-shadow:0 0 0 4px #FFC83D66,0 5px 0 rgba(0,0,0,.18);animation:wig 2.4s ease-in-out infinite}
+.door.opened{background:#fff;color:var(--ink);font-size:40px}
+.door.opened .num{position:absolute;bottom:4px;right:8px;font-size:13px;color:var(--soft)}
+.door.star{background:#FFC83D;color:#2B2340}
+@keyframes wig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.door.today{animation:none}}
+.advmsg{margin:16px 0 0;font-weight:700;color:#FFE27A}
+#advOv .pic{font-size:120px;line-height:1;align-items:center;min-height:200px}
+#advOv .lockbox{text-align:center;padding:30px 10px}
+#advOv .lockbox .big{font-size:84px;line-height:1}
+#advOv .lockbox p{font-family:var(--fd);font-size:26px;font-weight:700;margin:10px 0}
+.peek{border:none;background:transparent;color:var(--soft);text-decoration:underline;font-size:16px;cursor:pointer;min-height:40px}
+</style>
+<!--/ADV:css-->
 </head>
 <body>
 <div class="rainbow"></div>
@@ -214,6 +242,16 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
     </div>
   </div>
 
+<!--ADV:section--><section id="advent" hidden>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="advhead"><svg viewBox="0 0 64 76" aria-hidden="true" class="advtree"><path d="M32 2l3 6.2 6.8.9-5 4.7 1.2 6.8L32 17.4l-6 3.2 1.2-6.8-5-4.7 6.8-.9z" fill="#FFC83D"/><path d="M32 20L16 40h8L11 56h9L6 70h52L44 56h9L40 40h8z" fill="#46B86A"/><path d="M20 50c7 3 17 3 25-1M15 63c11 4 24 4 35-1" stroke="#FFE27A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="35" r="3" fill="#FF7A6B"/><circle cx="39" cy="45" r="3" fill="#4DA8F0"/><circle cx="24" cy="56" r="3" fill="#E8578E"/><circle cx="43" cy="58" r="3" fill="#FFC83D"/><circle cx="33" cy="66" r="3" fill="#8C6CE0"/><rect x="28" y="70" width="8" height="6" rx="2" fill="#9A6B45"/></svg><div><div class="kicker">Advent calendar</div><h2>Countdown to Christmas</h2></div></div>
+    <p class="sub">Open one door each day in December. Each one has a tiny Christmas story, something to say together, something to do and a little prayer.</p>
+    <div class="doors" id="doors"></div>
+    <p class="advmsg" id="advMsg" aria-live="polite"></p>
+  </div>
+</section>
+<!--/ADV:section-->
   <section id="story">
     <div class="wrap">
       <div class="kicker">10 little stories</div>
@@ -276,6 +314,15 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
 
 <footer><div class="wrap">Explore Your Bible · My First Big Story. Scripture quotations are from the Berean Standard Bible (public domain).</div></footer>
 
+<!--ADV:ov--><div class="ov" id="advOv" role="dialog" aria-modal="true" aria-labelledby="advTitle" style="--c:#1E5B3C;--c2:#1E5B3C">
+  <div class="ovtop">
+    <button class="ib" id="advClose" type="button" aria-label="Close and go back to the Advent calendar">✕</button>
+    <div class="t" id="advBar"></div>
+    <button class="ib" id="advSpeak" type="button" aria-label="Read this day aloud">🔊 <span>Read to me</span></button>
+  </div>
+  <div class="book" id="advBody"></div>
+</div>
+<!--/ADV:ov-->
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
   <div class="ovtop">
     <button class="ib" id="ovClose" type="button" aria-label="Close and go back to the story map">✕</button>
@@ -520,6 +567,83 @@ speakBtn.onclick = function () {
 renderPath();
 var m = location.hash.match(/^#part-(\d+)$/); if (m && STORY[+m[1] - 1]) openChap(+m[1] - 1);
 </script>
+<!--ADV:js--><script>
+(function(){
+  var DAYS = [{"e": "🍎", "t": "God Makes a Promise", "lines": ["Adam and Eve made a sad choice.", "But God still loved them.", "God made a promise: “Someday I will send a Rescuer!”"], "say": "God keeps his promises!", "do": "Turn on one twinkly light tonight. Every day we get closer to Christmas!", "pray": "Thank you, God, for your promises.", "v": null, "more": "Genesis 3"}, {"e": "⭐", "t": "Count the Stars", "lines": ["God took Abraham outside at night.", "“Look up! Count the stars!”", "“Your family will be as many as the stars.” Jesus would come from that family!"], "say": "God has a big, big family!", "do": "Look out the window at night. Can you count the stars? 1, 2, 3…", "pray": "Thank you, God, for the stars.", "v": ["Now look to the heavens and count the stars, if you are able.", "Genesis 15:5"], "more": "Genesis 15"}, {"e": "👑", "t": "A Forever King", "lines": ["David was a shepherd boy who became a king.", "God told David, “Someone from your family will be king forever.”", "That King is Jesus!"], "say": "Jesus is the forever King!", "do": "Make a paper crown and wear it. Who is the forever King?", "pray": "Thank you, God, for Jesus, our King.", "v": null, "more": "2 Samuel 7"}, {"e": "🌱", "t": "A Little Green Shoot", "lines": ["A big tree was chopped down. Just a stump was left.", "But look! A tiny green shoot is growing!", "God said new life would grow, and a good King would come."], "say": "God makes new things grow!", "do": "Find a plant or a tree. Gently touch a new green leaf.", "pray": "Thank you, God, for new life.", "v": null, "more": "Isaiah 11"}, {"e": "💛", "t": "God With Us", "lines": ["God gave a special name for the baby who would come.", "The name is Immanuel.", "Immanuel means “God with us”!"], "say": "God is with us!", "do": "Give someone a big hug and say, “God is with us!”", "pray": "Thank you, God, for being with me.", "v": ["God with us.", "Matthew 1:23"], "more": "Isaiah 7 and Matthew 1"}, {"e": "💡", "t": "A Great Light", "lines": ["It was very dark. People were sad.", "God said, “A great light is coming!”", "Jesus is the light!"], "say": "Jesus is the light!", "do": "Turn off the lights, then turn on a flashlight. Light wins!", "pray": "Jesus, be my light.", "v": ["The people walking in darkness have seen a great light.", "Isaiah 9:2"], "more": "Isaiah 9"}, {"e": "🛤️", "t": "Get Ready!", "lines": ["God said, “Get the road ready! I am coming!”", "Christmas is like that. We get ready for Jesus.", "Getting ready is part of the fun!"], "say": "We are getting ready for Jesus!", "do": "Help tidy one room together, like getting ready for a special guest.", "pray": "Jesus, help my heart get ready for you.", "v": null, "more": "Isaiah 40"}, {"e": "🏘️", "t": "Little Bethlehem", "lines": ["Bethlehem was a little town.", "Not big. Not fancy.", "But God picked little Bethlehem for the baby King!"], "say": "God loves little things too!", "do": "Build a little town with blocks. Which house is Bethlehem?", "pray": "Thank you, God, for loving little ones like me.", "v": null, "more": "Micah 5"}, {"e": "⏳", "t": "Waiting, Waiting", "lines": ["God’s people waited and waited for the Rescuer.", "They waited a long, long time.", "Waiting is hard! But God always keeps his promise."], "say": "God is worth waiting for!", "do": "Play a waiting game: count to 10 slowly, then jump!", "pray": "God, help me wait well.", "v": null, "more": "Malachi 3"}, {"e": "👴", "t": "An Old Man’s Surprise", "lines": ["Zechariah was an old priest. His wife Elizabeth was old too.", "An angel came: “You will have a baby boy!”", "His name will be John."], "say": "Nothing is too hard for God!", "do": "Pretend to be very, very old. Now pretend to be very surprised!", "pray": "Thank you, God, for happy surprises.", "v": null, "more": "Luke 1"}, {"e": "🤫", "t": "Shh! No Talking", "lines": ["Zechariah wasn’t sure the angel was right.", "So he couldn’t talk until the baby came.", "He had to use his hands to tell people things!"], "say": "God always tells the truth!", "do": "Play a quiet game: no talking for one minute! Use your hands.", "pray": "God, help me trust you.", "v": null, "more": "Luke 1"}, {"e": "🐪", "t": "John in the Desert", "lines": ["Baby John grew up!", "He wore scratchy camel hair and ate bugs and honey.", "He told everyone, “Get ready! Jesus is coming!”"], "say": "Get ready! Jesus is coming!", "do": "Say it in your big, loud “desert voice”: “Get ready!”", "pray": "Jesus, I am ready for you.", "v": null, "more": "Matthew 3"}, {"e": "👼", "t": "An Angel Visits Mary", "lines": ["God sent the angel Gabriel to a girl named Mary.", "“Don’t be afraid, Mary! God is happy with you.”", "“You will have a baby boy. His name will be Jesus.”"], "say": "Don’t be afraid. God is near!", "do": "Flap your arms like angel wings!", "pray": "Thank you, God, for your angels.", "v": ["Do not be afraid, Mary, for you have found favor with God.", "Luke 1:30"], "more": "Luke 1"}, {"e": "🙋", "t": "Mary Says Yes", "lines": ["Mary listened to the angel.", "She said, “Yes! I will do what God wants.”", "Mary trusted God."], "say": "Yes, God!", "do": "Play “Yes, God!”: a grown-up says a kind thing to do, and you say, “Yes, God!”", "pray": "God, I want to say yes to you.", "v": null, "more": "Luke 1"}, {"e": "🤸", "t": "A Happy Jump", "lines": ["Mary went to visit Elizabeth.", "Baby John was still in Elizabeth’s tummy.", "When he heard Mary, he jumped for joy!"], "say": "Jesus makes us jump for joy!", "do": "Jump for joy! How high can you jump?", "pray": "Thank you, God, for joy.", "v": null, "more": "Luke 1"}, {"e": "🎶", "t": "Mary Sings", "lines": ["Mary was so happy, she sang a song to God.", "“My heart is happy in God!”", "God does great things!"], "say": "God does great things!", "do": "Sing a happy song to God. Any song you like!", "pray": "God, you are great!", "v": null, "more": "Luke 1"}, {"e": "👶", "t": "His Name Is John", "lines": ["Elizabeth’s baby was born!", "Zechariah wrote, “His name is John.”", "And then he could talk again! He praised God."], "say": "God keeps his word!", "do": "Write or trace your name. God knows your name too!", "pray": "Thank you, God, for knowing my name.", "v": ["His name is John.", "Luke 1:63"], "more": "Luke 1"}, {"e": "💭", "t": "Joseph’s Dream", "lines": ["Joseph was going to marry Mary.", "An angel came in a dream: “Take care of Mary and the baby.”", "Joseph woke up and did what God said."], "say": "I can listen to God!", "do": "Lie down, close your eyes, then wake up and say, “I will do what God says!”", "pray": "God, help me listen to you.", "v": null, "more": "Matthew 1"}, {"e": "🌳", "t": "Jesus’ Family Tree", "lines": ["Jesus had a big family tree.", "Abraham, Ruth, King David… and lots more!", "God planned it all, a long time ago."], "say": "God has a plan!", "do": "Draw your family tree. Who is in your family?", "pray": "Thank you, God, for my family.", "v": null, "more": "Matthew 1"}, {"e": "📖", "t": "God Becomes a Baby", "lines": ["God made the whole world.", "And at Christmas, God came to the world as a tiny baby.", "That baby is Jesus!"], "say": "God came to be with us!", "do": "Hold a baby doll or a teddy gently, like Mary held Jesus.", "pray": "Thank you, God, for coming to us.", "v": null, "more": "John 1"}, {"e": "❤️", "t": "God So Loved", "lines": ["How much does God love the world?", "So much, he gave us Jesus!", "That is the best present ever."], "say": "God loves the whole world!", "do": "Stretch your arms as wide as you can: “This much!”", "pray": "Thank you, God, for loving me so much.", "v": ["For God so loved the world that He gave His one and only Son.", "John 3:16"], "more": "John 3"}, {"e": "🎁", "t": "The Best Present", "lines": ["Presents are fun to give and to get!", "Jesus is God’s present to us.", "We can give love to others too."], "say": "Jesus is God’s gift!", "do": "Make a card or drawing to give to someone you love.", "pray": "Thank you, God, for the gift of Jesus.", "v": null, "more": "Philippians 2"}, {"e": "🫏", "t": "The Trip to Bethlehem", "lines": ["Mary and Joseph took a long trip.", "Clip-clop, clip-clop, all the way to Bethlehem.", "Baby Jesus was almost here!"], "say": "Almost Christmas!", "do": "Clip-clop around the room like a donkey!", "pray": "God, take care of everyone traveling for Christmas.", "v": null, "more": "Luke 2"}, {"e": "🌙", "t": "No Room", "lines": ["Bethlehem was full. There was no room for them!", "So baby Jesus was born and laid in a manger, where animals eat.", "Tonight is Christmas Eve!"], "say": "Jesus came for everyone!", "do": "Make a cozy bed for a toy, like the manger for baby Jesus.", "pray": "Jesus, there is room in my heart for you.", "v": ["She wrapped Him in swaddling cloths and laid Him in a manger.", "Luke 2:7"], "more": "Luke 2"}, {"e": "🎄", "t": "Jesus Is Born!", "lines": ["Shepherds were out with their sheep at night.", "Angels filled the sky: “Good news! A Savior is born!”", "The shepherds ran to see baby Jesus. Merry Christmas!"], "say": "Merry Christmas! Jesus is born!", "do": "Sing “Happy Birthday” to Jesus!", "pray": "Thank you, God, for baby Jesus!", "v": ["I bring you good news of great joy.", "Luke 2:10"], "more": "Luke 2"}];
+  var COLORS = ['#FF7A6B','#4DA8F0','#FF9A3C','#8C6CE0','#E8578E','#2BB3A6','#2C7FD1'];
+  var KEY = 'bibleExplorer.little.advent';
+
+  function advNow(){ var d = new Date(); return { m: d.getMonth() + 1, d: d.getDate() }; }
+  function advSeason(){ var n = advNow(); return (n.m === 11 && n.d >= 15) || n.m === 12 || (n.m === 1 && n.d <= 6); }
+  // Which doors are open: 0 before December, today's date during Dec 1-25, all 25 after Christmas
+  function advToday(){ var n = advNow(); return n.m === 12 ? Math.min(n.d, 25) : (n.m === 1 ? 25 : 0); }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function opened(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function mark(n){ var o = opened(); o[n] = true; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var sec = document.getElementById('advent'), ov = document.getElementById('advOv'), cur = 0, back = null, peek = false;
+  if (!advSeason()) return;
+  sec.hidden = false;
+  var nav = document.querySelector('header nav'); if (nav) { var a = document.createElement('a'); a.href = '#advent'; a.textContent = '🎄 Advent'; nav.insertBefore(a, nav.firstChild); }
+  function render(){
+    var t = advToday(), o = opened();
+    document.getElementById('doors').innerHTML = DAYS.map(function (x, i) {
+      var n = i + 1, isOpen = o[n] && n <= t, cls = 'door' + (n > t ? ' locked' : '') + (n === t && !o[n] ? ' today' : '') + (isOpen ? ' opened' : '') + (n === 25 && !isOpen ? ' star' : '');
+      return '<button type="button" class="' + cls + '" style="--dc:' + COLORS[i % COLORS.length] + '" data-n="' + n + '" aria-label="December ' + n + (isOpen ? ', opened: ' + esc(x.t) : n > t ? ', not yet' : ', ready to open') + '">' +
+        (isOpen ? x.e + '<span class="num">' + n + '</span>' : (n > t ? '' : '<span class="bow" aria-hidden="true">🎀</span>') + (n === 25 ? '⭐' : n)) + '</button>';
+    }).join('');
+    var c = Object.keys(o).filter(function (k) { return +k <= t; }).length;
+    document.getElementById('advMsg').textContent = t === 0 ? 'The first door opens on December 1!' : t === 25 && o[25] ? 'Merry Christmas! You opened every door! 🎉' : (t === 25 ? 'It’s Christmas! Open the star! ⭐' : 'Today is December ' + t + '. ' + c + ' of ' + t + ' doors opened so far.');
+  }
+  function body(x, n){
+    return '<div class="pic" aria-hidden="true">' + x.e + '</div>' +
+      '<h2 id="advTitle">' + esc(x.t) + '</h2>' +
+      '<div class="story">' + x.lines.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="box" style="background:#FFF4C7;border-color:#FFE08A;text-align:center"><h3 style="justify-content:center">🗣️ Say it together</h3><p style="font-family:var(--fd);font-size:28px;font-weight:700">' + esc(x.say) + '</p></div>' +
+      (x.v ? '<div class="box read"><h3>📖 From the Bible</h3><q>“' + esc(x.v[0]) + '”</q><cite>' + esc(x.v[1]) + ' · Read more in ' + esc(x.more) + '</cite></div>' : '<div class="box read"><h3>📖 From the Bible</h3><p>Read more in ' + esc(x.more) + '.</p></div>') +
+      '<div class="box"><h3>🎨 Do it together</h3><p>' + esc(x.do) + '</p></div>' +
+      '<div class="box"><h3>🙏 Pray</h3><p>' + esc(x.pray) + '</p></div>';
+  }
+  function openDay(n){
+    stopSpeak(); cur = n; var x = DAYS[n - 1], t = advToday();
+    document.getElementById('advBar').textContent = 'December ' + n;
+    var locked = n > t && !peek;
+    document.getElementById('advSpeak').style.display = locked || !('speechSynthesis' in window) ? 'none' : '';
+    document.getElementById('advBody').innerHTML = locked
+      ? '<div class="lockbox"><div class="big" aria-hidden="true">🎁</div><h2 id="advTitle">Not yet!</h2><p>This door opens on December ' + n + '.</p><p style="font-size:20px;font-weight:600;color:var(--soft)">' + (t ? 'Today’s door is December ' + t + '.' : 'The first door opens on December 1.') + '</p>' +
+        (t ? '<button type="button" class="btn main" id="advToday" style="background:#1E5B3C">Open today’s door →</button>' : '') +
+        '<div><button type="button" class="peek" id="advPeek">Grown-ups: peek inside</button></div></div>'
+      : body(x, n) + '<div class="nav2">' + (n > 1 ? '<button type="button" class="btn alt" id="advPrev">← December ' + (n - 1) + '</button>' : '<span></span>') +
+        (n < 25 && n < t ? '<button type="button" class="btn main" id="advNext" style="background:#1E5B3C">December ' + (n + 1) + ' →</button>' : '<button type="button" class="btn main" id="advDone" style="background:#1E5B3C">Back to the calendar</button>') + '</div>';
+    if (!locked && n <= t) { mark(n); render(); }
+    if (!ov.classList.contains('open')) { back = document.activeElement; ov.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    ov.scrollTop = 0; document.getElementById('advClose').focus();
+    try { history.replaceState(null, '', '#advent-' + n); } catch (e) {}
+    var b;
+    if ((b = document.getElementById('advPeek'))) b.onclick = function () { peek = true; openDay(n); peek = false; };
+    if ((b = document.getElementById('advToday'))) b.onclick = function () { openDay(t); };
+    if ((b = document.getElementById('advPrev'))) b.onclick = function () { openDay(n - 1); };
+    if ((b = document.getElementById('advNext'))) b.onclick = function () { openDay(n + 1); };
+    if ((b = document.getElementById('advDone'))) b.onclick = closeDay;
+  }
+  function closeDay(){ stopSpeak(); ov.classList.remove('open'); document.body.style.overflow = ''; try { history.replaceState(null, '', '#advent'); } catch (e) {} if (back) back.focus(); }
+  document.getElementById('advClose').onclick = closeDay;
+  document.getElementById('doors').addEventListener('click', function (e) { var d = e.target.closest('.door'); if (d) openDay(+d.dataset.n); });
+  document.addEventListener('keydown', function (e) { if (ov.classList.contains('open') && e.key === 'Escape') closeDay(); });
+  var sp = document.getElementById('advSpeak'), talking = false;
+  function stopSpeak(){ if (window.speechSynthesis) speechSynthesis.cancel(); talking = false; sp.querySelector('span').textContent = 'Read to me'; }
+  sp.onclick = function () {
+    if (talking) { stopSpeak(); return; }
+    var x = DAYS[cur - 1], text = 'December ' + cur + '. ' + x.t + '. ' + x.lines.join(' ') + ' Say it together: ' + x.say + (x.v ? ' The Bible says: ' + x.v[0] : '') + ' Let’s pray. ' + x.pray;
+    var u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, '')); u.rate = 0.92; u.pitch = 1.05;
+    u.onend = function () { talking = false; sp.querySelector('span').textContent = 'Read to me'; };
+    speechSynthesis.cancel(); speechSynthesis.speak(u); talking = true; sp.querySelector('span').textContent = 'Stop';
+  };
+  render();
+  var m = location.hash.match(/^#advent-(\d+)$/); if (m && +m[1] >= 1 && +m[1] <= 25) openDay(+m[1]);
+})();
+</script>
+<!--/ADV:js-->
 <script>window.goatcounter = { path: "/child/little" };</script>
 <script data-goatcounter="https://exploreyourbible.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
