@@ -1,0 +1,12 @@
+{
+  "name": "Explore Your Bible",
+  "short_name": "Your Bible",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FBF7EF",
+  "theme_color": "#FBF7EF",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
