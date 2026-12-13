@@ -92,10 +92,6 @@ python3 -m http.server 8000
 
 GitHub Pages publishes the `main` branch root to the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
 
-## How it was made
-
-Designed, written and directed by [Jacob Bennett](https://github.com/thejacobbennett), and built with [Claude](https://claude.ai) (Anthropic) as an AI pair programmer, which is why most commits are co-authored. Product decisions, content direction and every round of feedback came from real use on a phone.
-
 ## Roadmap
 
 - Open-source the build pipeline and template source alongside the built `app.js`
@@ -105,6 +101,7 @@ Designed, written and directed by [Jacob Bennett](https://github.com/thejacobben
 
 ## Credits and licenses
 
+- **Design, content and development:** [Jacob Bennett](https://github.com/thejacobbennett), with [Claude](https://claude.ai) (Anthropic) as a coding assistant.
 - **Berean Standard Bible:** public domain.
 - **King James Version:** public domain in the United States.
 - **Matthew Henry's Concise Commentary** (chapter outlines): public domain.
