@@ -87,6 +87,8 @@ Neutral and fair: traditions are described in their own terms, and quiz question
 | `site.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Home Screen metadata and icons |
 | `preact.module.js`, `htm.module.js` | Locally served UI dependencies |
 | `docs/screenshots/` | Images used in this README |
+| `docs/preview/capture.py` | Reproducible browser capture script for the screenshot gallery |
+| `.github/workflows/docs-screenshot-capture.yml` | Read-only screenshot capture workflow |
 | `classic/` | The first version of the site, kept for reference |
 
 ## Run it locally
@@ -107,6 +109,19 @@ Open [exploreyourbible.com](https://exploreyourbible.com) in your phone’s brow
 ## Deploy
 
 GitHub Pages publishes the `main` branch root to the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
+
+## Development milestones
+
+The project evolved through focused iterations, from the first public version through the current learning experience. The milestones below summarize the original development dates; the full [changelog](CHANGELOG.md) and [commit history](https://github.com/thejacobbennett/bible-exploration-app/commits/main/) preserve the individual changes.
+
+| Period (2026) | Milestone | Highlights |
+| --- | --- | --- |
+| Nov 18–19 | Initial public launch | Published the site; responsive navigation, Bible reading and search, and custom domain. [Launch-era commit](https://github.com/thejacobbennett/bible-exploration-app/commit/02ff3301ba555a583c2bdfa0c1bf3d497490c075) |
+| Nov 20–23 | Guided learning and exploration | Added narrated maps, timeline descriptions, year-long reading plan and guided study paths. [Guided path commit](https://github.com/thejacobbennett/bible-exploration-app/commit/7fe00ad0b46a137791bbd8d189525af035a4d587) |
+| Nov 24–28 | Traditions and specialized learning | Expanded traditions comparisons, quizzes, children's experiences and Where to Turn pathways; linked guided sentences to supporting passages. [Topic paths commit](https://github.com/thejacobbennett/bible-exploration-app/commit/5932630bc78af2a92a6f22dff095d4bbbb180fd0) |
+| Nov 29–Dec 3 | Seasonal and family experiences | Introduced Advent readings, enhanced read-aloud and two children's Advent experiences. [Children’s Advent commit](https://github.com/thejacobbennett/bible-exploration-app/commit/967a47660733f75f277aa46dc72ff469574253ce) |
+| Dec 13 | Home Screen access | Added mobile icons and web manifest. [Home Screen commit](https://github.com/thejacobbennett/bible-exploration-app/commit/3640c6ff98f354fe55cfb580357bf69b2e77f0c5) |
+| Dec 21 | Portfolio documentation and reproducibility | Updated README, visual gallery and changelog; added a reusable browser screenshot workflow. [Documentation PR](https://github.com/thejacobbennett/bible-exploration-app/pull/1) · [Capture tooling PR](https://github.com/thejacobbennett/bible-exploration-app/pull/2) |
 
 ## Roadmap
 
