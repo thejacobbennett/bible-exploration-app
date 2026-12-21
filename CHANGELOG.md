@@ -4,6 +4,7 @@ Notable changes to [exploreyourbible.com](https://exploreyourbible.com), newest 
 
 ## December 2026
 
+- **Dec 21:** Refreshed portfolio documentation with current desktop and mobile screenshots, seasonal experiences, and Home Screen guidance (documentation only).
 - **Dec 13:** Home Screen icon and web app manifest for iPhone and Android.
 - **Dec 2:** Kids' Advent: a 25-door calendar for ages 0–5 and an *Advent Quest* with ornaments for ages 6–10.
 

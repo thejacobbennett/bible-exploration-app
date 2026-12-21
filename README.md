@@ -4,7 +4,7 @@
 
 [**Live site → exploreyourbible.com**](https://exploreyourbible.com) · Mobile-first · No sign-up · No tracking cookies
 
-![Explore Your Bible home page: the Bible in One Story, nine colored story steps, and the Genesis book panel](docs/screenshots/home.png)
+![Explore Your Bible home page during Advent: the Road to Christmas calendar, nine story movements and Genesis book panel](docs/screenshots/home.png)
 
 ## Why it exists
 
@@ -14,36 +14,46 @@ Most Bible apps assume you already know your way around. People who are new to t
 
 | Area | What you can do |
 | --- | --- |
-| **Guided paths** | Step-by-step journeys (*The Bible in One Story*, *Jesus Through the Whole Bible*, *Why the Prophets Matter* and more), a 365-day chronological plan, 17 short paths for seasons of life (grief, anxiety, work, leadership…) and a seasonal Advent path. Every sentence can be tapped to show the passages behind it. |
+| **Guided paths** | Step-by-step journeys (*The Bible in One Story*, *Jesus Through the Whole Bible*, *Why the Prophets Matter* and more) and a 365-day chronological reading plan. Core guided paths connect individual sentences to supporting Bible passages. |
+| **Where to Turn** | Seventeen topic-based guided paths for seasons of life, including grief, anxiety, work and leadership. |
+| **Advent** | *The Road to Christmas*, a 25-day December reading plan covering hope, peace, joy and love, with a calendar and saved progress. The seasonal banner appears from November 15 through January 6. |
 | **Story & timeline** | Nine movements across eleven eras, illustrated maps with a narrated "Follow along" route, and a zoomable timeline whose strands work as cross-filters. |
-| **Library** | Every book with summary, key figures, era, themes and map, arranged by type or as the Jewish, Catholic or Orthodox canon. |
-| **Traditions** | Beliefs, frameworks, practices and history compared across 15 Christian traditions (Venn diagram, side by side, by tradition), with an opt-in view of 4 groups outside historic Christianity. |
+| **Books** | Every book with summary, key figures, era, themes and map, arranged by type or as the Jewish, Catholic or Orthodox canon. |
+| **Themes** | Trace nine unifying ideas from Genesis to Revelation, see how they connect the Old and New Testaments, and highlight where they appear across the 66 books. |
+| **Traditions** | Beliefs, frameworks, practices and history compared across 15 Christian traditions (Venn diagram, side by side, by tradition), with comparison CSV export and an opt-in view of 4 groups outside historic Christianity. |
 | **Which tradition fits me?** | Two neutral-wording quizzes (19 belief questions, 14 framework questions) with ranked matches, a "why this came out on top" explanation, per-question agreement breakdowns, share by email/text, and answers saved on the device. |
 | **Read & search** | The full Berean Standard Bible and King James Version, plus Catholic and Orthodox books, with chapter outlines, people, places, read-aloud and full-text search. |
-| **Kids** | Two age-specific versions at [/child](https://exploreyourbible.com/child/): *My First Big Story* (ages 0–5) and *Bible Explorers* (ages 6–10), each with its own Advent calendar. |
+| **Kids** | Two age-specific versions at [/child](https://exploreyourbible.com/child/): *My First Big Story* (ages 0–5) and *Bible Explorers* (ages 6–10), with a 25-door Advent calendar for ages 0–5 and a daily Advent Quest to collect ornaments for ages 6–10. |
 | **Print** | A 346-page printable primer with clickable contents, built from the same data as the site. |
+
+## App preview
 
 <table>
 <tr>
-<td width="33%"><img src="docs/screenshots/mobile-path.png" alt="A guided path step on a phone: step rail, colored header and Why it helps callout"></td>
-<td width="33%"><img src="docs/screenshots/mobile-paths.png" alt="The Paths page on a phone"></td>
-<td width="33%"><img src="docs/screenshots/mobile-kids.png" alt="Bible Explorers for ages 6–10: the Advent Quest day grid"></td>
-</tr>
-<tr>
-<td colspan="3"><img src="docs/screenshots/traditions.png" alt="Traditions: compare where Christian traditions agree and differ, with a quiz call to action"></td>
+<td width="33%"><img src="docs/screenshots/mobile-path.png" alt="A guided path on a phone: progress rail, colored header and links to supporting passages"></td>
+<td width="33%"><img src="docs/screenshots/mobile-little.png" alt="My First Big Story for ages 0–5: colorful Advent calendar doors"></td>
+<td width="33%"><img src="docs/screenshots/mobile-kids.png" alt="Bible Explorers for ages 6–10: Advent Quest ornament tree and day grid"></td>
 </tr>
 <tr>
 <td colspan="3"><img src="docs/screenshots/path-step.png" alt="Desktop path step: step rail, What happened, Why it matters, When/Where/Who and an era map"></td>
 </tr>
+<tr>
+<td colspan="3"><img src="docs/screenshots/themes.png" alt="Themes: Covenant links the Old and New Testaments with a visualization of the 66 books"></td>
+</tr>
+<tr>
+<td colspan="3"><img src="docs/screenshots/traditions.png" alt="Traditions: select traditions for comparison or take the beliefs quiz"></td>
+</tr>
 </table>
 
-More: [Reader](docs/screenshots/reader.png) · [Storyline](docs/screenshots/story.png)
+More: [Guided paths on a phone](docs/screenshots/mobile-paths.png) · [Reader](docs/screenshots/reader.png) · [Storyline](docs/screenshots/story.png) · [Advent reading](docs/screenshots/advent.png)
+
+*Screenshots captured from the current app on December 21, 2026, in desktop and mobile browser viewports. Advent content is seasonal.*
 
 ## How it's built
 
 A deliberately simple stack: **static files, no server, no database, no runtime build step.** It is hosted on GitHub Pages and loads fast on a phone.
 
-- **UI:** [Preact](https://preactjs.com) with [htm](https://github.com/developit/htm) tagged templates, loaded as ES modules. All views live in `app.js`.
+- **UI:** [Preact](https://preactjs.com) with [htm](https://github.com/developit/htm) tagged templates, served locally as ES modules. The main application views live in `app.js`; children's experiences have their own pages.
 - **State in the URL:** every screen is addressable (`?tab=plan&pathId=story&pathStep=3`), so any view can be shared, bookmarked or opened from a social post, and the browser Back button works everywhere.
 - **Data-driven content:** books, eras, themes, paths, traditions, quiz questions and topics are plain data arrays; the UI renders from them. Adding a guided path means adding data, not code.
 - **Lazy-loaded text:** Bible translations load as JSON only when needed, so the first page stays light.
@@ -54,10 +64,10 @@ A deliberately simple stack: **static files, no server, no database, no runtime 
 
 ### Quality practices
 
-- **Tested on every change** in headless Chrome at phone (390 px), tablet (1024 px) and desktop (1440 px) widths, checking for script errors and reviewing screenshots before each deploy.
+- **Responsive browser checks:** the current portfolio capture ran in headless Chromium at phone (390 px) and desktop (1440 px) widths, checking selected screens for script errors and reviewing the resulting screenshots.
 - **Citations are data:** about 840 sentence-to-passage references are checked by a script so every reference points to a real verse, and every quotation matches the translation shown.
 - **Accessible by default:** 44 px touch targets, real buttons with `aria-pressed`, `aria-expanded` and `aria-current`, hover effects only on devices that hover, and color never used as the only signal.
-- **Small, descriptive commits** deployed straight to production, with cache-busting on `app.js` so visitors get updates immediately. See [CHANGELOG.md](CHANGELOG.md).
+- **Small, descriptive commits** deployed through the `main` branch, with cache-busting on `app.js` so visitors get updates immediately. See [CHANGELOG.md](CHANGELOG.md).
 
 ### Content principles
 
@@ -74,6 +84,8 @@ Neutral and fair: traditions are described in their own terms, and quiz question
 | `maps/`, `basemap.svg` | Era maps and the base map |
 | `child/` | The two children's versions and the age chooser |
 | `ExploreYourBible.pdf` | The printable primer |
+| `site.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Home Screen metadata and icons |
+| `preact.module.js`, `htm.module.js` | Locally served UI dependencies |
 | `docs/screenshots/` | Images used in this README |
 | `classic/` | The first version of the site, kept for reference |
 
@@ -88,6 +100,10 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Add to your Home Screen
+
+Open [exploreyourbible.com](https://exploreyourbible.com) in your phone’s browser and use its Add to Home Screen option. The web app includes a manifest and icons for iPhone and Android. It currently opens in a browser and needs an internet connection; standalone and offline support are future improvements. Reading progress is saved on the current device, not synced to an account.
+
 ## Deploy
 
 GitHub Pages publishes the `main` branch root to the custom domain in `CNAME`. A push to `main` goes live in a minute or two.
@@ -95,7 +111,7 @@ GitHub Pages publishes the `main` branch root to the custom domain in `CNAME`. A
 ## Roadmap
 
 - Open-source the build pipeline and template source alongside the built `app.js`
-- Offline support (service worker) and an installable web app
+- Offline reading (service worker) and standalone app display
 - Verse pop-ups on the Where to Turn paths
 - More seasonal paths (Lent and Easter)
 
