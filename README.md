@@ -69,6 +69,10 @@ A deliberately simple stack: **static files, no server, no database, no runtime 
 - **Accessible by default:** 44 px touch targets, real buttons with `aria-pressed`, `aria-expanded` and `aria-current`, hover effects only on devices that hover, and color never used as the only signal.
 - **Small, descriptive commits** deployed through the `main` branch, with cache-busting on `app.js` so visitors get updates immediately. See [CHANGELOG.md](CHANGELOG.md).
 
+### Sources and reproducibility
+
+Scripture links point to the actual passages in the included translations; use those passages to evaluate the guided-path explanations. The comparisons and quiz matches are editorial summaries, not a definitive measure of a tradition or a reader's beliefs. Interpretive choices and translation distinctions matter. The public repository can reproduce the browser views and screenshot checks (`docs/preview/capture.py`), but the full content-generation and citation-audit pipeline is not yet published; historical checks are not independently rerunnable from this copy.
+
 ### Content principles
 
 Neutral and fair: traditions are described in their own terms, and quiz questions are worded without naming a camp; names appear only in the results. Pastoral topics point to real-world help (counselors, doctors, recovery groups) where it fits.
