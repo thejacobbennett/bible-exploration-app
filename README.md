@@ -4,7 +4,7 @@
 
 [**Live site → exploreyourbible.com**](https://exploreyourbible.com) · Mobile-first · No sign-up · No tracking cookies
 
-![Explore Your Bible home page during Advent: the Road to Christmas calendar, nine story movements and Genesis book panel](docs/screenshots/home.png)
+![Explore Your Bible home page during Advent: the Road to Christmas calendar, nine story movements and Genesis book panel](https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/home.png)
 
 ## Why it exists
 
@@ -30,18 +30,18 @@ Most Bible apps assume you already know your way around. People who are new to t
 
 <table>
 <tr>
-<td width="33%"><img src="docs/screenshots/mobile-path.png" alt="A guided path on a phone: progress rail, colored header and links to supporting passages"></td>
-<td width="33%"><img src="docs/screenshots/mobile-little.png" alt="My First Big Story for ages 0–5: colorful Advent calendar doors"></td>
-<td width="33%"><img src="docs/screenshots/mobile-kids.png" alt="Bible Explorers for ages 6–10: Advent Quest ornament tree and day grid"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/mobile-path.png" alt="A guided path on a phone: progress rail, colored header and links to supporting passages"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/mobile-little.png" alt="My First Big Story for ages 0–5: colorful Advent calendar doors"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/mobile-kids.png" alt="Bible Explorers for ages 6–10: Advent Quest ornament tree and day grid"></td>
 </tr>
 <tr>
-<td colspan="3"><img src="docs/screenshots/path-step.png" alt="Desktop path step: step rail, What happened, Why it matters, When/Where/Who and an era map"></td>
+<td colspan="3"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/path-step.png" alt="Desktop path step: step rail, What happened, Why it matters, When/Where/Who and an era map"></td>
 </tr>
 <tr>
-<td colspan="3"><img src="docs/screenshots/themes.png" alt="Themes: Covenant links the Old and New Testaments with a visualization of the 66 books"></td>
+<td colspan="3"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/themes.png" alt="Themes: Covenant links the Old and New Testaments with a visualization of the 66 books"></td>
 </tr>
 <tr>
-<td colspan="3"><img src="docs/screenshots/traditions.png" alt="Traditions: select traditions for comparison or take the beliefs quiz"></td>
+<td colspan="3"><img src="https://raw.githubusercontent.com/thejacobbennett/bible-exploration-app/main/docs/screenshots/traditions.png" alt="Traditions: select traditions for comparison or take the beliefs quiz"></td>
 </tr>
 </table>
 
